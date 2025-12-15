@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级 Java 开发工程师简历</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --text-color: #333;
+            --light-text: #666;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            font-size: 14px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 1000px;
+        }
+        /* Sidebar Styles */
+        .sidebar {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 30px;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            background-color: #ecf0f1;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 40px;
+            font-weight: bold;
+            border: 4px solid rgba(255,255,255,0.2);
+        }
+        .sidebar h1 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .sidebar .title {
+            text-align: center;
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        .contact-info {
+            margin-bottom: 40px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        .contact-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            opacity: 0.7;
+        }
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        .sidebar-title {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            background: rgba(255,255,255,0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        /* Main Content Styles */
+        .main-content {
+            padding: 40px 50px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 20px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+        .experience-item {
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border-color);
+        }
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+        .company {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .date {
+            font-size: 13px;
+            color: var(--light-text);
+            font-weight: 500;
+        }
+        .job-title {
+            font-size: 15px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .job-desc ul {
+            list-style-type: none;
+        }
+        .job-desc li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+            color: #444;
+        }
+        .job-desc li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+        .project-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .project-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        .tech-stack {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 0;
+                width: 100%;
+            }
+            .sidebar {
+                padding: 30px 20px;
+            }
+            .main-content {
+                padding: 30px 20px;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+            .sidebar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="profile-img">
+                张三
+            </div>
+            <h1>张三</h1>
+            <div class="title">资深 Java 架构师</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i>📞</i> 138-0000-8888
+                </div>
+                <div class="contact-item">
+                    <i>📧</i> zhangsan@email.com
+                </div>
+                <div class="contact-item">
+                    <i>📍</i> 北京市海淀区
+                </div>
+                <div class="contact-item">
+                    <i>🎓</i> 硕士 / 计算机科学
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">核心技能</div>
+                <div class="skill-tags">
+                    <span class="tag">Java 17/21</span>
+                    <span class="tag">Spring Boot 3</span>
+                    <span class="tag">Spring Cloud</span>
+                    <span class="tag">Microservices</span>
+                    <span class="tag">Kubernetes</span>
+                    <span class="tag">MySQL Tuning</span>
+                    <span class="tag">Redis Cluster</span>
+                    <span class="tag">Kafka/RocketMQ</span>
+                    <span class="tag">Elasticsearch</span>
+                    <span class="tag">DDD</span>
+                    <span class="tag">System Design</span>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">语言能力</div>
+                <div class="skill-tags">
+                    <span class="tag">中文 (母语)</span>
+                    <span class="tag">英语 (CET-6, 流利)</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">自我评价</div>
+                <p style="font-size: 12px; opacity: 0.9; line-height: 1.5;">
+                    10年 Java 开发经验，5年架构设计经验。擅长高并发、高可用分布式系统设计。
+                    深入理解 JVM、多线程及网络编程。
+                    具备从0到1搭建微服务平台的实战经验。
+                    热爱技术，有良好的代码规范和技术文档编写习惯，具备优秀的团队管理能力。
+                </p>
+            </div>
+        </aside>
+        <!-- 右侧主要内容 -->
+        <main class="main-content">
+            <!-- 工作经历 -->
+            <section class="section">
+                <h2 class="section-title">工作经历</h2>
+                
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div class="company">某知名互联网大厂 (FinTech)</div>
+                        <div class="date">2020.06 - 至今</div>
+                    </div>
+                    <div class="job-title">高级 Java 技术专家 / Team Leader</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li><strong>核心交易系统重构：</strong> 主导支付核心系统的微服务化重构（单体 -> Spring Cloud），将系统吞吐量从 5k TPS 提升至 50k TPS，通过引入 ShardingSphere 进行分库分表，解决了单表 5亿+ 数据量的性能瓶颈。</li>
+                            <li><strong>高可用架构设计：</strong> 设计并落地异地多活方案，通过 Redis + RocketMQ 实现数据最终一致性，系统可用性达到 99.999%。</li>
+                            <li><strong>稳定性建设：</strong> 引入 Sentinel 进行全链路流量治理（限流、熔断），搭建 SkyWalking 链路追踪体系，将故障定位时间缩短 80%。</li>
+                            <li><strong>团队管理：</strong> 带领 15 人研发团队，制定技术规范，推行 Code Review 和单元测试（覆盖率 70%+），提升代码质量。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div class="company">某独角兽电商公司</div>
+                        <div class="date">2016.03 - 2020.05</div>
+                    </div>
+                    <div class="job-title">资深 Java 开发工程师</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li><strong>秒杀系统设计：</strong> 负责大促秒杀系统的设计与实现。采用 Redis 预扣减库存 + Lua 脚本保证原子性，Kafka 异步削峰，成功支撑双11期间 100w QPS 的流量洪峰。</li>
+                            <li><strong>商品中心建设：</strong> 基于 Elasticsearch 搭建高性能商品搜索服务，优化倒排索引结构，查询延迟控制在 20ms 以内。</li>
+                            <li><strong>中间件研发：</strong> 参与公司自研 RPC 框架的开发（基于 Netty + Protobuf），优化序列化性能，降低网络传输开销。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- 项目经验 -->
+            <section class="section">
+                <h2 class="section-title">重点项目</h2>
+                
+                <div class="project-item">
+                    <div class="project-name">新一代分布式支付网关</div>
+                    <div class="tech-stack">技术栈：Spring Boot, Dubbo, MySQL, Redis, RocketMQ, Canal, Docker</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li><strong>背景：</strong> 原有网关无法支撑业务快速增长，扩展性差，且存在单点故障风险。</li>
+                            <li><strong>方案：</strong> 采用状态机模式重构支付流程，实现支付渠道的插件化扩展。利用 Canal 监听 Binlog 实现商户数据的实时同步。</li>
+                            <li><strong>成果：</strong> 新渠道接入时间从 1 周缩短至 1 天，系统支持水平扩容，平稳度过多次业务高峰。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-name">实时风控平台</div>
+                    <div class="tech-stack">技术栈：Flink, Kafka, Redis, Drools, HBase</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li><strong>背景：</strong> 需要对每笔交易进行毫秒级风险识别，拦截欺诈交易。</li>
+                            <li><strong>方案：</strong> 构建基于 Flink 的实时计算引擎，结合 Drools 规则引擎动态加载风控规则。使用 Redis 存储用户画像和高频特征。</li>
+                            <li><strong>成果：</strong> 实现了 50ms 内的实时风控判决，每日拦截风险交易金额超千万。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- 教育背景 -->
+            <section class="section">
+                <h2 class="section-title">教育背景</h2>
+                <div class="experience-item" style="border: none; padding-left: 0;">
+                    <div class="job-header">
+                        <div class="company" style="font-size: 16px;">北京某知名大学</div>
+                        <div class="date">2010.09 - 2013.06</div>
+                    </div>
+                    <div class="job-title" style="margin-bottom: 0;">计算机科学与技术 / 硕士学位</div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
